@@ -88,7 +88,7 @@ class CarroController extends Controller
             $carro->ordensServico()->create([
                 'funcionario_id' => $validated['funcionario_id'],
                 'oficina_id' => $validated['oficina_id'],
-                'numero' => (int) (DB::table('ordem_servicos')->max('numero') ?? 1000) + 1,
+                'numero' => (int) (DB::table('ordem_servicos')->max('numero') ?? 0) + 1,
                 'data_abertura' => now()->toDateString(),
                 'status' => 'Aberto',
                 'valor_total' => $validated['valor_total'],
@@ -245,7 +245,7 @@ class CarroController extends Controller
         ]);
 
         $carro = Carro::findOrFail($validated['carro_id']);
-        $numero = (int) (DB::table('ordem_servicos')->max('numero') ?? 1000) + 1;
+        $numero = (int) (DB::table('ordem_servicos')->max('numero') ?? 0) + 1;
 
         $carro->ordensServico()->create([
             'funcionario_id' => $validated['funcionario_id'],

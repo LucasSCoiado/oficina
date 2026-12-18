@@ -10,12 +10,14 @@
             <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
                 <div>
                     <h2 class="mb-1"><i class="fa-solid fa-screwdriver-wrench text-warning"></i> Fila de trabalho</h2>
-                    <p class="mb-0 text-light-emphasis">Inicie os serviços abertos ou acompanhe os que estão em andamento.</p>
+                    <p class="mb-0 text-light-emphasis">Inicie os serviços abertos ou acompanhe os que estão em andamento.
+                    </p>
                 </div>
                 <a href="{{ route('carros.trabalho.carro') }}" class="btn btn-primary">Nova ordem</a>
             </div>
 
-            <h3 class="h5 mb-3">Aguardando início <span class="badge text-bg-secondary">{{ $ordensAguardando->count() }}</span></h3>
+            <h3 class="h5 mb-3">Aguardando início <span
+                    class="badge text-bg-secondary">{{ $ordensAguardando->count() }}</span></h3>
             @forelse ($ordensAguardando as $ordem)
                 <article class="card bg-dark text-white border border-secondary rounded-3 shadow-sm mb-3">
                     <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
@@ -50,7 +52,8 @@
                 <p class="text-light-emphasis">Não há serviços aguardando início.</p>
             @endforelse
 
-            <h3 class="h5 mt-5 mb-3">Em andamento <span class="badge text-bg-primary">{{ $ordensEmAndamento->count() }}</span></h3>
+            <h3 class="h5 mt-5 mb-3">Em andamento <span
+                    class="badge text-bg-primary">{{ $ordensEmAndamento->count() }}</span></h3>
             @forelse ($ordensEmAndamento as $ordem)
                 <article class="card bg-dark text-white border border-secondary rounded-3 shadow-sm mb-3">
                     <div class="card-body">

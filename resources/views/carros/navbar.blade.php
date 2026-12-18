@@ -1,6 +1,8 @@
 <div class="container d-flex justify-content-between mb-4">
     <div class="text-start">
-        <h2><i class="fa-solid fa-car"></i> Carros</h2>
+        <h2 class="text-white">
+            <i class="fa-solid fa-car"></i> Carros
+        </h2>
     </div>
     <div class="text-end">
         <a href="{{ route('carros.index') }}"

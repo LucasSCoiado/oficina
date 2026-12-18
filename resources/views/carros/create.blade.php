@@ -1,4 +1,9 @@
 @extends('layout.main-layout')
 @section('content')
-    @include('carros.form')
+    <main class="container py-4">
+
+        @include('carros.navbar')
+
+        @include('carros.form')
+    </main>
 @endsection

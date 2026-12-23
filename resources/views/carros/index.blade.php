@@ -5,7 +5,14 @@
         @include('carros.navbar')
         <hr>
         {{-- Botão adicionar carro --}}
-        <div class="text-end mb-4">
+        <div class="d-flex justify-content-end align-tems-center gap-2">
+            @if (!$carros->isEmpty())
+                <form method="GET" class="input-group w-auto">
+                    <input class="form-control form-control-sm" type="text" name="pesquisa" placeholder="Pesquisar carro..."
+                        value="{{ request('pesquisa') }}" oninput="if(this.value==='') this.form.submit()">
+                    <button type="submit" class="btn btn-dark text-white">Pesquisar</button>
+                </form>
+            @endif
             <a href="{{ route('carros.create') }}" class="btn btn-primary">Adicionar Carro</a>
         </div>
         <hr>

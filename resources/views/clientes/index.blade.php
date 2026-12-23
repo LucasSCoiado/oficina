@@ -14,7 +14,7 @@
             @if(!$clientes->isEmpty())
                 <form method="GET" class="input-group w-auto">
                     <input class="form-control form-control-sm" type="text" name="pesquisa" placeholder="Pesquisar cliente..."
-                        value="{{ request('pesquisa') }}">
+                        value="{{ request('pesquisa') }}" oninput="if(this.value==='') this.form.submit()">
                     <button type="submit" class="btn btn-dark text-white">Pesquisar</button>
                 </form>
             @endif

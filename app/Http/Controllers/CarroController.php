@@ -12,9 +12,22 @@ use Illuminate\Support\Facades\DB;
 
 class CarroController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $carros = Carro::all();
+        $pesquisa = trim((string) $request->query('pesquisa', ''));
+        $carros = Carro::with('cliente')
+            ->when($pesquisa !== '', function ($query) use ($pesquisa) {
+                $query->where(function ($query) use ($pesquisa) {
+                    $query->where('marca', 'LIKE', "%{$pesquisa}%")
+                        ->orWhere('modelo', 'LIKE', "%{$pesquisa}%")
+                        ->orWhere('placa', 'LIKE', "%{$pesquisa}%");
+
+                    if (ctype_digit($pesquisa)) {
+                        $query->orWhere('ano', (int) $pesquisa);
+                    }
+                });
+            })
+            ->get();
         return view('carros.index', compact('carros'));
     }
 

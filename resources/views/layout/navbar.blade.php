@@ -4,7 +4,7 @@
             class="btn btn-secondary link-light link-offset-1 link-underline link-underline-opacity-0 link-underline-opacity-75-hover m-1 navbar-menu-link">Carros</a>
         <a href="{{ route('clientes.index') }}"
             class="btn btn-secondary link-light link-offset-1 link-underline link-underline-opacity-0 link-underline-opacity-75-hover m-1 navbar-menu-link">Clientes</a>
-        <a href="#"
+        <a href=" {{route('funcionarios.index') }} "
             class="btn btn-secondary link-light link-offset-1 link-underline link-underline-opacity-0 link-underline-opacity-75-hover m-1 navbar-menu-link">Funcionários</a>
         <a href="#"
             class="btn btn-secondary link-light link-offset-1 link-underline link-underline-opacity-0 link-underline-opacity-75-hover m-1 navbar-menu-link">Peças</a>

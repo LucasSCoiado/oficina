@@ -42,3 +42,4 @@ Route::post('clientes/servicos/update/{id}', [App\Http\Controllers\ClienteContro
 Route::delete('servico/destroy/{id}', [App\Http\Controllers\ClienteController::class, 'serviceDestroy'])->name('servicoDestroy');
 
 // funcionários
+Route::get('/funcionarios', [App\Http\Controllers\FuncionarioController::class, 'index'])->name('funcionarios.index');
